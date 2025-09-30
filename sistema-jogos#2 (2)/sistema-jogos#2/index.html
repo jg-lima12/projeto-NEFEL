@@ -113,11 +113,40 @@
                         </div>
                     </div>
                     
+
+
+
                     <div class="form-group">
                         <label for="telefone-inscricao">📱 Telefone (opcional):</label>
-                        <input type="tel" id="telefone-inscricao" name="telefone" placeholder="(69) 99999-9999">
+                        <input type="tel" id="telefone-inscricao" 
+                        name="telefone" 
+                        placeholder="(69) 99999-9999" 
+                        maxlength="15">
+
+                         <script>
+ document.getElementById('telefone-inscricao').addEventListener('input', function (e) {
+    let value = e.target.value;
+    // Remover qualquer caractere que não seja número
+    value = value.replace(/\D/g, '');
+    
+    // Adicionar a máscara (99) 99999-9999
+    if (value.length <= 2) {
+        value = `(${value}`;
+    } else if (value.length <= 6) {
+        value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+    } else if (value.length <= 10) {
+        value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+    } else {
+        value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7, 11)}`;
+    }
+
+    e.target.value = value;
+});
+</script>
                     </div>
                     
+
+
                     <div class="form-group">
                         <label for="tipo-inscricao">📋 Tipo de Inscrição:</label>
                         <select id="tipo-inscricao" name="tipo" required>
@@ -129,7 +158,7 @@
 
                     <div class="form-group">
                         <label for="nascimento-inscricao">📱data de nascimento:</label>
-                        <input type="date" style="color: gray;"  id="nascimento-inscricao" name="nascimento">
+                     <input type="date" style="color: gray;"  id="nascimento-inscricao" name="nascimento">
                     </div>
                     
                     <button type="submit" class="btn-primary">✅ Confirmar Inscrição</button>
