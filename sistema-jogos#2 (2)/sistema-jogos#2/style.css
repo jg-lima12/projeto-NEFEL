@@ -20,7 +20,7 @@ body {
   padding: 0 20px;
 }
 
-/* 🏆 Header */
+/*  header */
 .header {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -40,7 +40,7 @@ body {
 }
 
 .logo h1 {
-  color: #1e5128;
+  color: #0c0d3f;
   font-size: 1.8rem;
   margin-bottom: 0.2rem;
 }
@@ -65,11 +65,11 @@ body {
 }
 
 .header nav a:hover {
-  color: #1e5128;
+  color: #1e2151;
 }
 
 .btn-admin {
-  background: linear-gradient(135deg, #1e5128, #2d5a3d);
+  background: linear-gradient(135deg, #191e4e, #352d5a);
   color: white !important;
   padding: 0.5rem 1rem;
   border-radius: 25px;
@@ -82,13 +82,13 @@ body {
 
 .btn-admin:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(30, 81, 40, 0.3);
+  box-shadow: 0 5px 15px rgba(48, 30, 81, 0.3);
 }
 
-/* 🏆 Hero Section */
+/* Hero Section*/
 .hero {
   /* background: linear-gradient(to right, #1f5a08, #10d41a); */
-  background: linear-gradient(#226906,#226906,#051d06);
+  background: linear-gradient(#13518b,#061569,#3b2281);
   color: white;
   text-align: center;
   padding: 120px 0 80px;
@@ -136,7 +136,7 @@ body {
   opacity: 0.9;
 }
 
-/* 📝 Seção de Inscrição */
+/* inscrição*/
 .inscricao-section {
   background: white;
   padding: 80px 0;
@@ -149,7 +149,7 @@ body {
 
 .section-header h2 {
   font-size: 2.5rem;
-  color: #1e5128;
+  color: #211e51;
   margin-bottom: 1rem;
 }
 
@@ -206,11 +206,11 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #1e5128;
+  border-color: #271e51;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #1e5128, #2d5a3d);
+  background: linear-gradient(135deg, #1e2651, #372d5a);
   color: white;
   padding: 1rem 2rem;
   border: none;
@@ -224,18 +224,18 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(30, 81, 40, 0.3);
+  box-shadow: 0 5px 15px rgba(35, 30, 81, 0.3);
 }
 
 .inscricao-info {
   background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
   padding: 2rem;
   border-radius: 15px;
-  border-left: 4px solid #1e5128;
+  border-left: 4px solid #211e51;
 }
 
 .inscricao-info h3 {
-  color: #1e5128;
+  color: #261e51;
   margin-bottom: 1rem;
 }
 
@@ -249,7 +249,7 @@ body {
   position: relative;
 }
 
-/* 📰 Seção de Notícias */
+/* notícias */
 .noticias {
   background: #f8f9fa;
   padding: 80px 0;
@@ -275,9 +275,9 @@ body {
 
 .filtro-btn:hover,
 .filtro-btn.active {
-  background: #1e5128;
+  background: #341e51;
   color: white;
-  border-color: #1e5128;
+  border-color: #301e51;
 }
 
 .noticias-grid {
@@ -308,7 +308,7 @@ body {
 }
 
 .noticia-card h3 {
-  color: #1e5128;
+  color: #261e51;
   margin-bottom: 1rem;
   font-size: 1.3rem;
 }
@@ -328,7 +328,7 @@ body {
 }
 
 .noticia-badge {
-  background: #1e5128;
+  background: #1e2351;
   color: white;
   padding: 0.3rem 0.8rem;
   border-radius: 15px;
@@ -336,7 +336,7 @@ body {
   font-weight: 600;
 }
 
-/* ⚽ Seção de Esportes */
+/* esportes */
 .esportes {
   background: white;
   padding: 80px 0;
@@ -362,7 +362,7 @@ body {
 .esporte-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  border-color: #1e5128;
+  border-color: #211e51;
 }
 
 .esporte-icone {
@@ -372,7 +372,7 @@ body {
 }
 
 .esporte-card h3 {
-  color: #1e5128;
+  color: #271e51;
   margin-bottom: 1rem;
   font-size: 1.5rem;
 }
@@ -384,7 +384,7 @@ body {
 }
 
 .esporte-participantes {
-  background: #1e5128;
+  background: #1f1e51;
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 20px;
@@ -392,7 +392,7 @@ body {
   display: inline-block;
 }
 
-/* ⏰ Horários de Treino */
+/* horários de treino */
 .horarios-treino {
   background: #f8f9fa;
   padding: 80px 0;
@@ -415,7 +415,7 @@ body {
 }
 
 .tabela-horarios th {
-  background: #1e5128;
+  background: #271e51;
   color: white;
   font-weight: 600;
 }
@@ -424,9 +424,9 @@ body {
   background: #f8f9fa;
 }
 
-/* 🦶 Footer */
+/* footer */
 .footer {
-  background: #1e5128;
+  background: #2c1e51;
   color: white;
   padding: 3rem 0;
   text-align: center;
@@ -462,7 +462,7 @@ body {
   box-shadow: 0 5px 15px rgba(225, 48, 108, 0.3);
 }
 
-/* 🔐 Estilos Administrativos */
+/* estilos administrativos */
 .admin-main {
   min-height: 100vh;
   padding-top: 100px;
@@ -729,7 +729,7 @@ body {
   margin-bottom: 2rem;
 }
 
-/* 🏆 Estilos para Enchaveamento */
+/* estilos para enchaveamento */
 .enchaveamento-container {
   display: grid;
   gap: 2rem;
@@ -806,7 +806,7 @@ body {
   gap: 0.5rem;
 }
 
-/* 📱 Responsividade */
+/* Responsividade */
 @media (max-width: 768px) {
   .header .container {
     flex-direction: column;
@@ -852,7 +852,7 @@ body {
   }
 }
 
-/* ✨ Animações */
+/* animaçoes */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -870,7 +870,7 @@ body {
   75% { transform: translateX(5px); }
 }
 
-/* 📢 Toast Messages */
+/* toast messages */
 .toast {
   position: fixed;
   top: 20px;
@@ -902,7 +902,7 @@ body {
   background: linear-gradient(135deg, #74b9ff, #0984e3);
 }
 
-/* 🎯 Filtros de Inscrição */
+/* filtro de Inscrição */
 .inscricoes-filtros {
   margin-bottom: 2rem;
 }

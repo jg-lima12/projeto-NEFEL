@@ -1,5 +1,5 @@
-// 🏆 SISTEMA DE JOGOS INTERCLASSE - IFRO CALAMA
-// Dados iniciais para demonstração
+
+// Dados iniciais
 
 const dadosIniciais = {
   noticias: [
@@ -52,7 +52,7 @@ const dadosIniciais = {
   ],
 }
 
-// ⚽ Mapeamento de esportes
+// mapeamento de esportes
 const esportesMap = {
   volei: "🏐 Vôlei",
   basquete: "🏀 Basquete",
@@ -65,14 +65,14 @@ const esportesMap = {
   geral: "📋 Geral",
 }
 
-// 🎯 Mapeamento de tipos de inscrição
+// tipos de inscrição
 const tiposInscricaoMap = {
   jogos: "🏆 Jogos Interclasse",
   treinos: "💪 Treinos",
   ambos: "🎯 Jogos e Treinos",
 }
 
-// 📊 Inicializar dados se não existirem
+// inicializar dados se não existirem
 function inicializarDados() {
   if (!localStorage.getItem("ifro_noticias")) {
     localStorage.setItem("ifro_noticias", JSON.stringify(dadosIniciais.noticias))
@@ -85,7 +85,7 @@ function inicializarDados() {
   }
 }
 
-// 📋 Funções para gerenciar dados
+//  funções para gerenciar dados
 function obterNoticias() {
   return JSON.parse(localStorage.getItem("ifro_noticias") || "[]")
 }
@@ -106,7 +106,7 @@ function salvarTorneios(torneios) {
   localStorage.setItem("ifro_torneios", JSON.stringify(torneios))
 }
 
-// 📝 Função para inscrição de alunos
+// função de inscrição de alunos
 function configurarInscricaoAlunos() {
   const formInscricao = document.getElementById("form-inscricao-aluno")
   if (!formInscricao) return
@@ -126,24 +126,24 @@ function configurarInscricaoAlunos() {
       data: new Date().toISOString(),
     }
 
-    // Validações
+    // validação
     if (!novaInscricao.nome || !novaInscricao.matricula || !novaInscricao.turma || !novaInscricao.esporte || !novaInscricao.tipo) {
       mostrarToast("❌ Todos os campos obrigatórios devem ser preenchidos!", "error")
       return
     }
 
-    // Verificar se matrícula já existe
+    // verificar se matrícula ja existe
     const alunos = obterAlunos()
     if (alunos.some(aluno => aluno.matricula === novaInscricao.matricula && aluno.esporte === novaInscricao.esporte)) {
       mostrarToast("❌ Você já está inscrito nesta modalidade!", "error")
       return
     }
 
-    // Adicionar inscrição
+    // adicionar inscrição
     alunos.push(novaInscricao)
     salvarAlunos(alunos)
 
-    // Atualizar interface
+    // atualizar interface
     atualizarEstatisticas()
     e.target.reset()
 
@@ -156,7 +156,7 @@ function configurarInscricaoAlunos() {
   })
 }
 
-// 📰 Função para carregar notícias
+// função para carregar notícias
 function carregarNoticias(filtroEsporte = "todos") {
   const listaNoticias = document.getElementById("lista-noticias")
   if (!listaNoticias) return
@@ -215,30 +215,30 @@ function carregarNoticias(filtroEsporte = "todos") {
   })
 }
 
-// 📊 Função para atualizar estatísticas
+// função para atualizar estatistica
 function atualizarEstatisticas() {
   const alunos = obterAlunos()
   const noticias = obterNoticias()
 
-  // Atualizar total de alunos
+  // atualizar total de alunos
   const totalAlunosEl = document.getElementById("total-alunos")
   if (totalAlunosEl) {
     totalAlunosEl.textContent = alunos.length
   }
 
-  // Atualizar total de notícias
+  // atualizar total de noticias
   const totalNoticiasEl = document.getElementById("total-noticias")
   if (totalNoticiasEl) {
     totalNoticiasEl.textContent = noticias.length
   }
 
-  // Atualizar participantes por esporte
+  // atualizar participantes por esporte
   const participantesPorEsporte = {}
   alunos.forEach(aluno => {
     participantesPorEsporte[aluno.esporte] = (participantesPorEsporte[aluno.esporte] || 0) + 1
   })
 
-  // Atualizar contadores nos cards
+  // atualizar contadores nos cards
   Object.keys(esportesMap).forEach(esporte => {
     if (esporte !== "geral") {
       const elemento = document.getElementById(`participantes-${esporte}`)
@@ -249,7 +249,7 @@ function atualizarEstatisticas() {
   })
 }
 
-// 🎯 Configurar filtros de notícias
+// configurar filtros de notícias
 function configurarFiltros() {
   const filtros = document.querySelectorAll(".filtro-btn")
 
@@ -258,17 +258,17 @@ function configurarFiltros() {
       // Remover classe active de todos
       filtros.forEach(f => f.classList.remove("active"))
 
-      // Adicionar classe active ao clicado
+      // adicionar classe active ao clicado
       this.classList.add("active")
 
-      // Filtrar notícias
+      // filtrar notícias
       const esporte = this.getAttribute("data-esporte")
       carregarNoticias(esporte)
     })
   })
 }
 
-// 🎨 Função para scroll suave
+//  função para scroll suave
 function configurarScrollSuave() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function(e) {
@@ -285,7 +285,7 @@ function configurarScrollSuave() {
   })
 }
 
-// ✨ Animações de entrada
+// animações de entrada
 function configurarAnimacoes() {
   const observer = new IntersectionObserver(
     entries => {
@@ -302,7 +302,7 @@ function configurarAnimacoes() {
     }
   )
 
-  // Observar cards que serão animados
+  // observar cards que serão animados
   setTimeout(() => {
     document.querySelectorAll(".noticia-card, .esporte-card").forEach(card => {
       card.style.opacity = "0"
@@ -313,7 +313,7 @@ function configurarAnimacoes() {
   }, 100)
 }
 
-// 🏆 Função para destacar esportes populares
+// função para destacar esportes populares
 function destacarEsportesPopulares() {
   const alunos = obterAlunos()
   const participantesPorEsporte = {}
@@ -322,7 +322,7 @@ function destacarEsportesPopulares() {
     participantesPorEsporte[aluno.esporte] = (participantesPorEsporte[aluno.esporte] || 0) + 1
   })
 
-  // Encontrar esporte com mais participantes
+  // encontrar esporte com mais participantes
   let esporteMaisPopular = ""
   let maxParticipantes = 0
 
@@ -333,14 +333,14 @@ function destacarEsportesPopulares() {
     }
   })
 
-  // Destacar o card do esporte mais popular
+  // destacar o card do esporte mais popular
   if (esporteMaisPopular && maxParticipantes > 1) {
     const cardPopular = document.querySelector(`[data-esporte="${esporteMaisPopular}"]`)
     if (cardPopular && cardPopular.classList.contains('esporte-card')) {
       cardPopular.style.border = "3px solid #ffd700"
       cardPopular.style.boxShadow = "0 15px 40px rgba(255, 215, 0, 0.3)"
 
-      // Adicionar badge de "Mais Popular"
+      // adicionar badge de "mais popular"
       const badge = document.createElement("div")
       badge.innerHTML = "⭐ Mais Popular"
       badge.style.cssText = `
@@ -362,7 +362,7 @@ function destacarEsportesPopulares() {
   }
 }
 
-// 📢 Função para mostrar mensagens toast
+// função para mostrar mensagens toast
 function mostrarToast(mensagem, tipo = "info") {
   const toast = document.createElement("div")
   toast.className = `toast ${tipo}`
@@ -370,12 +370,12 @@ function mostrarToast(mensagem, tipo = "info") {
 
   document.body.appendChild(toast)
 
-  // Animar entrada
+  // animar entrada
   setTimeout(() => {
     toast.classList.add("show")
   }, 100)
 
-  // Remover após 4 segundos
+  // remover apos 4 segundos
   setTimeout(() => {
     toast.classList.remove("show")
     setTimeout(() => {
@@ -386,7 +386,7 @@ function mostrarToast(mensagem, tipo = "info") {
   }, 4000)
 }
 
-// 🎯 Adicionar interatividade aos cards de esporte
+// adicionar interatividade aos cards de esporte
 function configurarInteratividadeEsportes() {
   const esporteCards = document.querySelectorAll(".esporte-card")
 
@@ -401,7 +401,7 @@ function configurarInteratividadeEsportes() {
         block: "start",
       })
 
-      // Pré-selecionar o esporte no formulário
+      // pré-selecionar o esporte no formulario
       setTimeout(() => {
         const selectEsporte = document.getElementById("esporte-inscricao")
         if (selectEsporte) {
@@ -414,7 +414,7 @@ function configurarInteratividadeEsportes() {
   })
 }
 
-// 🚀 Inicialização quando a página carregar
+// inicialização quando a página carregar
 document.addEventListener("DOMContentLoaded", () => {
   inicializarDados()
   carregarNoticias()
@@ -425,22 +425,22 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarInteratividadeEsportes()
   configurarInscricaoAlunos()
 
-  // Destacar esportes populares após um pequeno delay
+  // destacar esportes populares após um pequeno delay
   setTimeout(destacarEsportesPopulares, 500)
 
-  // Atualizar dados a cada 30 segundos
+  // atualizar dados a cada 30 segundos
   setInterval(() => {
     atualizarEstatisticas()
     destacarEsportesPopulares()
   }, 30000)
 
-  // Mostrar mensagem de boas-vindas
+  // mostrar mensagem de boas-vindas
   setTimeout(() => {
     mostrarToast("🏆 Bem-vindos ao IFRO ESPORTES!", "info")
   }, 1000)
 })
 
-// 🌐 Exportar funções para uso em outros arquivos
+// exportar funções para uso em outros arquivos
 window.ifroJogos = {
   obterNoticias,
   obterAlunos,
